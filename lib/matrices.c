@@ -1,0 +1,39 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include "matrices.h"
+
+double **inputMatrix(int r, int c) {
+    double **ret = (double **)malloc(r * sizeof(double *));
+    for (int i = 0; i < r; ++i)
+        ret[i] = (double *)malloc(c * sizeof(double));
+
+    for(int i = 0; i < r; ++i)
+        for(int j = 0; j < c; ++j)
+            scanf("%lf", &ret[i][j]);
+
+    return ret;
+}
+
+void printMatrix(double **matrix, int r, int c) {
+    putchar(' ');
+    for (int i = 0; i < c; ++i)
+        printf("---------");
+    putchar('\n');
+    for (int i = 0; i < r; ++i){
+        putchar('|');
+        for(int j = 0; j < c; ++j)
+            printf("%8.4f ", matrix[i][j]);
+        puts("|");
+    }
+    putchar(' ');
+    for (int i = 0; i < c; ++i)
+        printf("---------");
+}
+
+double **transformRow(double **matrix, int j, double multiplyer, int i, int c)
+{
+    for (int k = 0; k < c; ++k) {
+        matrix[j][k] = matrix[j][k] + (multiplyer * matrix[i][k]);
+    }
+    return matrix;
+}
