@@ -14,6 +14,13 @@ double **inputMatrix(int r, int c) {
     return ret;
 }
 
+void freeMatrix(double **matrix, int r)
+{
+    for (int i = 0; i < r; ++i)
+        free(matrix[i]);
+    free(matrix);
+}
+
 void printMatrix(double **matrix, int r, int c) {
     putchar(' ');
     for (int i = 0; i < c; ++i)
