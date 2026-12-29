@@ -44,3 +44,13 @@ double **transformRow(double **matrix, int j, double multiplyer, int i, int c)
     }
     return matrix;
 }
+
+void swapRows(double ***p_mat, int x, int y, int col)
+{
+    for (int i = 0; i < col; ++i)
+    {
+        double temp = (*p_mat)[x][i];
+        (*p_mat)[x][i] = (*p_mat)[y][i];
+        (*p_mat)[y][i] = temp;
+    }
+}
